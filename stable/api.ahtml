@@ -5,6 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="application-name" content="intro">
 <title>GraphQL API for headless content</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
@@ -517,7 +518,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <i class="fa icon-important" title="Important"></i>
 </td>
 <td class="content">
-The GraphQL schema is generated from your installed applications and schemas. If you used a different name than <code>com.example.myapp</code> when creating the app, replace <code>com.example.myapp</code> and <code>com_example_myapp</code> with your app name in the queries throughout this chapter.
+The GraphQL schema is generated from your installed applications and schemas. If you used a different name than <code>com.example.tutorial.intro</code> when creating the app, replace <code>com.example.tutorial.intro</code> and <code>com_example_tutorial_intro</code> with your app name in the queries throughout this chapter.
 </td>
 </tr>
 </table>
@@ -537,7 +538,7 @@ The GraphQL schema is generated from your installed applications and schemas. If
       term: {
         field: "type",
         value: {
-          string: "com.example.myapp:person"
+          string: "com.example.tutorial.intro:person"
         }
       }
     }, first: 3, sort: {
@@ -595,7 +596,7 @@ The GraphQL schema is generated from your installed applications and schemas. If
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-json" data-lang="json">{
-  "type": "com.example.myapp:person"
+  "type": "com.example.tutorial.intro:person"
 }</code></pre>
 </div>
 </div>
@@ -647,12 +648,12 @@ The GraphQL schema is generated from your installed applications and schemas. If
       term: {
         field: "type",
         value: {
-          string: "com.example.myapp:movie"
+          string: "com.example.tutorial.intro:movie"
         }
       }
     }, first: 1) {
       displayName
-      ... on com_example_myapp_Movie {
+      ... on com_example_tutorial_intro_Movie {
         data {
           cast {
             actor {
@@ -736,14 +737,14 @@ The GraphQL schema is generated from your installed applications and schemas. If
             term: {
               field: "type",
               value: {
-                string: "com.example.myapp:person"
+                string: "com.example.tutorial.intro:person"
               }
             }
           }
         ]
       }
     }, first: 1) {
-      ... on com_example_myapp_Person {
+      ... on com_example_tutorial_intro_Person {
     	  displayName
         data {
           photos(first:1){
@@ -860,7 +861,7 @@ The red "autofocus" circle, when set, helps the image API to crop the images opt
 <pre class="highlight"><code class="language-typescript" data-lang="typescript">import type { Extensions, GraphQL } from "@enonic-types/guillotine";
 
 // Using the Person data type
-const personType = "com_example_myapp_Person_Data";
+const personType = "com_example_tutorial_intro_Person_Data";
 
 export const extensions = (graphQL: GraphQL): Extensions =&gt; {
   return {
@@ -908,7 +909,7 @@ export const extensions = (graphQL: GraphQL): Extensions =&gt; {
 <i class="fa icon-important" title="Important"></i>
 </td>
 <td class="content">
-If your app was called something else than <code>com.example.myapp</code>, also replace <code>com_example_myapp_Person_Data</code> in this file. Otherwise, the <code>age</code> field will not be added.
+If your app was called something else than <code>com.example.tutorial.intro</code>, also replace <code>com_example_tutorial_intro_Person_Data</code> in this file. Otherwise, the <code>age</code> field will not be added.
 </td>
 </tr>
 </table>
@@ -934,7 +935,7 @@ enonic dev</pre>
       term: {
         field: "type",
         value: {
-          string: "com.example.myapp:person"
+          string: "com.example.tutorial.intro:person"
         }
       }
     }, first: 2, sort: {
@@ -942,7 +943,7 @@ enonic dev</pre>
       direction: ASC
     }) {
       displayName
-      ... on com_example_myapp_Person {
+      ... on com_example_tutorial_intro_Person {
         data {
           age
           dateofbirth
@@ -1015,7 +1016,7 @@ enonic dev</pre>
       term: {
         field: "type",
         value: {
-          string: "com.example.myapp:person"
+          string: "com.example.tutorial.intro:person"
         }
       }
     }, first: 3, sort: {
@@ -1040,7 +1041,7 @@ enonic dev</pre>
 <div class="content">
 <pre class="highlight"><code class="language-shell" data-lang="shell">curl -X POST http://localhost:8080/api/com.enonic.app.guillotine:graphql \
   -H "Content-Type: application/json" \
-  -d '{"query": "{ guillotine(project: \"intro\", branch: \"master\") { queryDsl(query: {term: {field: \"type\", value: {string: \"com.example.myapp:person\"}}}, first: 3, sort: {field: \"displayName\", direction: ASC}) { displayName _path } } }"}'</code></pre>
+  -d '{"query": "{ guillotine(project: \"intro\", branch: \"master\") { queryDsl(query: {term: {field: \"type\", value: {string: \"com.example.tutorial.intro:person\"}}}, first: 3, sort: {field: \"displayName\", direction: ASC}) { displayName _path } } }"}'</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1101,7 +1102,7 @@ The Chrome extension <a href="https://chrome.google.com/webstore/detail/altair-g
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 13:42:22 UTC
+Last updated 2026-12-11 14:41:18 UTC
 </div>
 </div>
 </body>

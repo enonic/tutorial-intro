@@ -5,6 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="application-name" content="intro">
 <title>Content Studio and content forms</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
@@ -541,7 +542,7 @@ form:
 <div class="listingblock">
 <div class="title">Sample JSON for a Person content item</div>
 <div class="content">
-<pre class="highlight"><code class="language-JSON" data-lang="JSON">{
+<pre class="highlight"><code class="language-json" data-lang="json">{
     "_id": "6414dc62-a3a1-4772-961f-06cb85b1bbb7",
     "_name": "morgan-floatman",
     "_path": "/persons/morgan-floatman",
@@ -550,7 +551,7 @@ form:
     "createdTime": "2018-07-02T15:33:45.160Z",
     "modifiedTime": "2026-07-15T14:49:10.004Z",
     "owner": "user:system:su",
-    "type": "com.example.myapp:person",
+    "type": "com.example.tutorial.intro:person",
     "displayName": "Morgan Floatman",
     "language": "en",
     "valid": true,
@@ -561,7 +562,7 @@ form:
         "dateofbirth": "1937-06-01"
     },
     "x": {
-        "com-example-myapp": {
+        "com-example-tutorial-intro": {
             "SoMe": {}
         }
     },
@@ -637,9 +638,9 @@ form:
 <div class="listingblock">
 <div class="title">Snippet of content JSON created by Social Media mixin:</div>
 <div class="content">
-<pre class="highlight"><code class="language-JSON" data-lang="JSON">{
+<pre class="highlight"><code class="language-json" data-lang="json">{
   "x": {
-      "com-example-myapp": {
+      "com-example-tutorial-intro": {
           "SoMe": {
               "imdb": "https://www.imdb.com/name/nm0000151/",
               "twitter": "@morgan_freeman",
@@ -657,7 +658,7 @@ form:
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-Mixin data are stored under the reserved <code>x</code> property, and then namespaced by application and schema name to prevent collisions. In this case, the application is <code>com.example.myapp</code> and the schema is <code>SoMe</code>.
+Mixin data are stored under the reserved <code>x</code> property, and then namespaced by application and schema name to prevent collisions. In this case, the application is <code>com.example.tutorial.intro</code> and the schema is <code>SoMe</code>.
 </td>
 </tr>
 </table>
@@ -701,7 +702,7 @@ Mixin data are stored under the reserved <code>x</code> property, and then names
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 13:42:22 UTC
+Last updated 2026-12-11 14:41:18 UTC
 </div>
 </div>
 </body>

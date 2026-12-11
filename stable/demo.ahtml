@@ -5,6 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="application-name" content="intro">
 <title>Running the demo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
@@ -496,7 +497,7 @@ Want to learn how each part works? Start with the <a href="setup.ahtml">first ch
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-The demo uses its own sandbox (<code>demo_intro</code>), separate from the <code>mysandbox</code> sandbox used in the chapters. All sandboxes share port <code>8080</code> by default, so stop any other running sandbox before starting this one.
+The demo uses its own sandbox (<code>demo_intro</code>), separate from the <code>tutorial_intro</code> sandbox used in the chapters. All sandboxes share port <code>8080</code> by default, so stop any other running sandbox before starting this one.
 </td>
 </tr>
 </table>
@@ -590,7 +591,7 @@ The demo uses its own sandbox (<code>demo_intro</code>), separate from the <code
 </dd>
 <dt class="hdlist1">Tutorial</dt>
 <dd>
-<p>You create your own app from the same source code and give it your own name, such as <code>com.example.myapp</code>. The queries in the chapters use that name instead.</p>
+<p>You create your own app from the same source code and give it your own name, such as <code>com.example.tutorial.intro</code>. The queries in the chapters use that name instead.</p>
 </dd>
 </dl>
 </div>
@@ -608,7 +609,7 @@ The demo uses its own sandbox (<code>demo_intro</code>), separate from the <code
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 13:42:22 UTC
+Last updated 2026-12-11 14:41:18 UTC
 </div>
 </div>
 </body>

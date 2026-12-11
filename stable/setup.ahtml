@@ -5,6 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="application-name" content="intro">
 <title>Setting up the development environment</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
@@ -507,10 +508,10 @@ To upgrade, use <code>enonic latest</code>. If there are new versions you will s
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Create and start the sandbox</strong> - Create and start a sandbox called <code>mysandbox</code> by running this command in your terminal:</p>
-<div class="literalblock">
+<p><strong>Create and start the sandbox</strong> - Create and start a sandbox called <code>tutorial_intro</code> by running this command in your terminal:</p>
+<div class="listingblock">
 <div class="content">
-<pre>enonic sandbox create mysandbox -t essentials -f</pre>
+<pre class="highlight"><code class="language-shell" data-lang="shell">enonic sandbox create tutorial_intro -t essentials -f</code></pre>
 </div>
 </div>
 <div class="admonitionblock note">
@@ -581,10 +582,10 @@ If things don&#8217;t look exactly the same, don&#8217;t worry. In every new ver
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Create the app</strong> - Open a new terminal window and create your first Enonic app by running this command:</p>
-<div class="literalblock">
+<p><strong>Create the app</strong> - Open a new terminal window in the folder where you keep your tutorial projects, and create your first Enonic app by running this command:</p>
+<div class="listingblock">
 <div class="content">
-<pre>enonic create com.example.myapp -r tutorial-intro -s mysandbox</pre>
+<pre class="highlight"><code class="language-shell" data-lang="shell">enonic project create com.example.tutorial.intro -r tutorial-intro -s tutorial_intro -d tutorial-intro-enonic</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -596,13 +597,13 @@ If things don&#8217;t look exactly the same, don&#8217;t worry. In every new ver
 <p>use the GitHub repo <code>github.com/enonic/tutorial-intro</code> as a starter</p>
 </li>
 <li>
-<p>to create an app called <code>com.example.myapp</code></p>
+<p>to create an app called <code>com.example.tutorial.intro</code></p>
 </li>
 <li>
-<p>in the directory <code>myapp</code> setting version number to <code>1.0.0-SNAPSHOT</code></p>
+<p>in the directory <code>tutorial-intro-enonic</code> setting version number to <code>1.0.0-SNAPSHOT</code></p>
 </li>
 <li>
-<p>and link it to <code>mysandbox</code> which you created earlier</p>
+<p>and link it to <code>tutorial_intro</code> which you created earlier</p>
 </li>
 </ul>
 </div>
@@ -620,7 +621,7 @@ A pre-compiled standard version of this app is also available on <a href="https:
 </div>
 </li>
 <li>
-<p><strong>Inspect the project structure</strong> - Inside the <code>myapp</code> directory, you should now have a file structure looking something like this:</p>
+<p><strong>Inspect the project structure</strong> - Inside the <code>tutorial-intro-enonic</code> directory, you should now have a file structure looking something like this:</p>
 <div class="listingblock">
 <div class="title">Selected files from the app code:</div>
 <div class="content">
@@ -686,15 +687,15 @@ src/
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Start dev mode</strong> - With <code>mysandbox</code> still running in the other terminal window, run these commands:</p>
-<div class="literalblock">
+<p><strong>Start dev mode</strong> - With <code>tutorial_intro</code> still running in the other terminal window, run these commands:</p>
+<div class="listingblock">
 <div class="content">
-<pre>cd myapp
-enonic dev</pre>
+<pre class="highlight"><code class="language-shell" data-lang="shell">cd tutorial-intro-enonic
+enonic dev</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The last command (<code>dev</code>) will build the app, deploy it to <code>mysandbox</code>, and start continuously watching for changes in the source code, automatically deploying the changes without you having to rebuild/redeploy the app after each change.</p>
+<p>The last command (<code>dev</code>) will build the app, deploy it to <code>tutorial_intro</code>, and start continuously watching for changes in the source code, automatically deploying the changes without you having to rebuild/redeploy the app after each change.</p>
 </div>
 </li>
 <li>
@@ -725,7 +726,7 @@ enonic dev</pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 13:42:22 UTC
+Last updated 2026-12-11 14:41:18 UTC
 </div>
 </div>
 </body>
