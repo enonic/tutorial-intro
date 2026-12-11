@@ -449,7 +449,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Hands-on developer intro to our platform, CLI, Content Studio, GraphQL API, and the free hosting tier.</p>
+<p>Hands-on developer intro to our platform, CLI, Content Studio, and GraphQL API.</p>
 </div>
 <div class="admonitionblock tip">
 <table>
@@ -488,9 +488,6 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li>
 <p>access and use the GraphQL API</p>
 </li>
-<li>
-<p>optionally - deploy your app to a live server in the Cloud</p>
-</li>
 </ul>
 </div>
 <div class="imageblock">
@@ -506,7 +503,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-12 10:48:11 UTC
+Last updated 2026-12-11 08:14:54 UTC
 </div>
 </div>
 </body>

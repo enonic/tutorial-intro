@@ -456,7 +456,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#the_age_field">The age field</a></li>
 </ul>
 </li>
-<li><a href="#one_last_thing">One last thing</a></li>
+<li><a href="#public_api">Public API</a></li>
+<li><a href="#dive_deeper">Dive deeper</a></li>
 </ul>
 </div>
 </div>
@@ -948,17 +949,99 @@ enonic dev</pre>
 </div>
 </div>
 <div class="sect1">
-<h2 id="one_last_thing"><a class="link" href="#one_last_thing">One last thing</a></h2>
+<h2 id="public_api"><a class="link" href="#public_api">Public API</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>With GraphQL queries flowing from your fingertips. It&#8217;s time for the big finale where you <a href="deploy.ahtml">deploy your app to the Enonic cloud</a>.</p>
+<p>So far, you&#8217;ve been playing with the API via Content Studio. If you want to access the API endpoint directly on your sandbox, it&#8217;s available at:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>\http://localhost:8080/api/com.enonic.app.guillotine:graphql</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The same endpoint serves all projects and branches. Outside Content Studio, you select them in the query itself, using the <code>project</code> and <code>branch</code> arguments:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-GraphQL" data-lang="GraphQL">{
+  guillotine(project: "intro", branch: "master") {
+    queryDsl(query: {
+      term: {
+        field: "type",
+        value: {
+          string: "com.example.myapp:person"
+        }
+      }
+    }, first: 3, sort: {
+      field: "displayName",
+      direction: ASC
+    }) {
+      displayName
+      _path
+    }
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Use <code>master</code> for published items, and <code>draft</code> for work in progress. Content permissions still apply, so accessing the draft branch normally requires authentication.</p>
+</div>
+<div class="listingblock">
+<div class="title">Running the query with cURL:</div>
+<div class="content">
+<pre class="highlight"><code class="language-shell" data-lang="shell">curl -X POST http://localhost:8080/api/com.enonic.app.guillotine:graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ guillotine(project: \"intro\", branch: \"master\") { queryDsl(query: {term: {field: \"type\", value: {string: \"com.example.myapp:person\"}}}, first: 3, sort: {field: \"displayName\", direction: ASC}) { displayName _path } } }"}'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Remember, the GraphQL API is accessed via <code>HTTP POST</code> method, as such - visiting it in a regular browser will not work.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+The Chrome extension <a href="https://chrome.google.com/webstore/detail/altair-graphql-client/flnheeellpciglgpaodhkhmapeljopja" target="_blank" rel="noopener">Altair</a> lets you browse any GraphQL API simply by pointing it to the API URL.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dive_deeper"><a class="link" href="#dive_deeper">Dive deeper</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>🎉 Awesome! You made it to the end.</p>
+</div>
+<div class="paragraph">
+<p>In the process, you created an Enonic XP sandbox, built your own app, ran GraphQL queries, customized the API, and got to know the Enonic CLI.</p>
+</div>
+<div class="paragraph">
+<p>As your next step, take the <a href="https://developer.enonic.com/docs/content-modeling">Content modeling tutorial</a>. It builds on what you have learned here, and teaches you how to model your own content with form items, sets, rich text, mixins and permissions.</p>
+</div>
+<div class="paragraph">
+<p>Visit the <a href="https://developer.enonic.com/docs/cms">CMS reference documentation</a> to learn about content modeling and the CMS features.</p>
+</div>
+<div class="paragraph">
+<p>For more details on Enonic app development and platform extensions, visit the  <a href="https://developer.enonic.com/docs/code">Enonic Development Kit documentation</a>.</p>
+</div>
+<div class="paragraph">
+<p>For hands on tutorials, visit the <a href="https://developer.enonic.com/docs/learn">Learn section</a>.</p>
+</div>
+<div class="paragraph">
+<p>Bon voyage!</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-12 10:48:11 UTC
+Last updated 2026-12-11 08:14:54 UTC
 </div>
 </div>
 </body>

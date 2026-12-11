@@ -15,10 +15,6 @@
       {
         "title": "4 - GraphQL API",
         "document": "api"
-      },
-      {
-        "title": "5 - Go live",
-        "document": "deploy"
       }
     ]
 }
