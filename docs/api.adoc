@@ -4,32 +4,36 @@
 :imagesdir: media/
 :sourcedir: ../
 
-Get familiar with our cutting-edge headless GraphQL content API.
+In this chapter, you'll query the sample content through the headless GraphQL content API, request scaled images, and extend the API with a field of your own.
 
 == Introduction
 
-The GraphQL API, aka https://market.enonic.com/vendors/enonic/guillotine[Guillotine^] - yes, we take headlessness seriously around here - provides typed access to all the content within your project. Clients requesting content will only get access to the content they are authenticated for. The `Intro project` is configured with public read access, so every published item is readable for anyone.
+The GraphQL API, aka https://market.enonic.com/vendors/enonic/guillotine[Guillotine] - yes, we take headlessness seriously around here - provides typed access to all the content within your project. Clients requesting content will only get access to the content they are authenticated for. The `Intro project` is configured with public read access, so every published item is readable for anyone.
 
-== Playground
+== Task: Open Query Playground
 
-In Content Studio, click the GraphQL icon in the left-hand menu to open `Query Playground`. Here you may access the documentation and interact with the GraphQL API directly.
+Query Playground is a tool inside Content Studio for reading the API documentation and running queries against the GraphQL API.
 
+. *Open Query Playground* - In Content Studio, click the GraphQL icon in the left-hand menu.
++
 image::query-playground.png["Query Playground in action", width="1440px"]
 
-The API documentation is available from the `Docs` panel on the left. Queries run against the project selected in Content Studio. Use the `Draft` and `Master` buttons to query against the draft or master branch, accessing the draft and published items, respectively.
+. *Get to know the interface* - The API documentation is available from the `Docs` panel on the left. Queries run against the project selected in Content Studio. Use the `Draft` and `Master` buttons to query against the draft or master branch, accessing the draft and published items, respectively.
 
-Want to know more about GraphQL in general? Visit the https://graphql.org[official GraphQL documentation^].
+Want to know more about GraphQL in general? Visit the https://graphql.org[official GraphQL documentation].
 
 == Sample queries
 
-Below are some example queries you can use to fetch the sample content.
+The tasks below use example queries to fetch the sample content.
 
 IMPORTANT: The GraphQL schema is generated from your installed applications and schemas. If you used a different name than `com.example.myapp` when creating the app, replace `com.example.myapp` and `com_example_myapp` with your app name in the queries throughout this chapter.
 
-=== Get Persons
+=== Task: Get persons
 
+. *Run the query* - Paste this query into the query editor and run it:
++
 .Get display name and _path of the first 3 persons, sorted by display name:
-[source,GraphQL]
+[source,graphql]
 ----
 {
   guillotine {
@@ -51,8 +55,10 @@ IMPORTANT: The GraphQL schema is generated from your installed applications and 
 }
 ----
 
+. *Check the response* - The result panel should show the first three persons:
++
 .Sample response:
-[source,JSON]
+[source,json]
 ----
 {
   "data": {
@@ -76,23 +82,23 @@ IMPORTANT: The GraphQL schema is generated from your installed applications and 
 }
 ----
 
-=== Query variables
+=== Task: Use query variables
 
 GraphQL also supports the concept of query variables. Similar to parameters in functions, you may pass variables to a query.
 
-Query variables are defined with JSON. You can add them using the `Variables` button below the query editor.
-
-[source,JSON]
+. *Add a variable* - Query variables are defined with JSON. Add this one using the `Variables` button below the query editor:
++
+[source,json]
 ----
 {
   "type": "com.example.myapp:person"
 }
 ----
 
-With the variable set, update your query to use the variable. This query should provide the exact same response as before.
-
+. *Update the query* - Change your query to use the variable, and run it:
++
 .The Person query, this time using the content type as a variable:
-[source,GraphQL]
+[source,graphql]
 ----
 query($type: String!) {
   guillotine {
@@ -113,11 +119,15 @@ query($type: String!) {
   }
 }
 ----
++
+The response should be exactly the same as before.
 
-=== Movies and cast
+=== Task: Get movies and cast
 
+. *Run the query* - This query follows the references from a movie to its actors:
++
 .Get display name and the cast of the first movie:
-[source,GraphQL]
+[source,graphql]
 ----
 {
   guillotine {
@@ -145,8 +155,10 @@ query($type: String!) {
 }
 ----
 
+. *Check the response* - The result contains the movie with its cast:
++
 .Sample response
-[source,JSON]
+[source,json]
 ----
 {
   "data": {
@@ -177,14 +189,14 @@ query($type: String!) {
 }
 ----
 
-== Image handling
+== Task: Request a scaled image
 
-In this case, Guillotine plays tag-team with XP's image API, which can deliver real-time cropped and optimized versions of images. Here, we are requesting a 400 x 400px version of the image.
+Guillotine plays tag-team with XP's image API, which can deliver real-time cropped and optimized versions of images. In this task, you'll request a 400 x 400px version of an image.
 
-The query below shows the names of actors containing the term `morgan`, and provides the path to a cropped image of the actor.
-
+. *Run the query* - The query below shows the names of actors containing the term `morgan`, and provides the path to a cropped image of the actor.
++
 .Name of persons and a link to 400x400 scaled photo
-[source,GraphQL]
+[source,graphql]
 ----
 {
   guillotine {
@@ -225,8 +237,10 @@ The query below shows the names of actors containing the term `morgan`, and prov
 }
 ----
 
+. *Check the response* - The result contains the path to the scaled image:
++
 .Sample response
-[source,JSON]
+[source,json]
 ----
 {
   "data": {
@@ -249,16 +263,16 @@ The query below shows the names of actors containing the term `morgan`, and prov
   }
 }
 ----
++
+Guillotine returns a relative path, and the client is responsible for prefixing it with the deployed location of the API. In this case, that is `\http://localhost:8080/api`.
++
+NOTE: The `path` includes the project and branch of the request - here `intro:draft`, as the query runs against the draft branch. For the master branch, the branch is omitted, as master is the default - for instance `/media:image/intro/...`.
 
-Guillotine returns a relative path, and the client is responsible for prefixing it with the deployed location of the API. In our case, that is `\http://localhost:8080/api`.
-
-NOTE: The `path` includes the project and branch of the request - here `intro:draft`, as we are querying the draft branch. For the master branch, the branch is omitted, as master is the default - for instance `/media:image/intro/...`.
-
-Opening the full URL gives you the cropped and scaled 400 x 400px version of the photo:
-
+. *Open the image* - Open the full URL in your browser. It gives you the cropped and scaled 400 x 400px version of the photo:
++
 image::morgan-400x400.jpg["Square crop of the photo, centered on the balloon face", width="400px"]
 
-The original higher-resolution image is stored as a content item, just like persons and reviews. This is what it looks like from Content Studio:
+The original higher-resolution image is stored as a content item, like persons and reviews. This is what it looks like from Content Studio:
 
 image::morgan-original.png["The original version of the photo is widescreen, with a red "autofocus" circle marked around face", width="1440px"]
 
@@ -266,33 +280,33 @@ NOTE: The red "autofocus" circle, when set, helps the image API to crop the imag
 
 == API augmentation
 
-*Now the real magic begins!* You may programmatically extend and augment the Guillotine API - for a fully customizable back-end. 
+*Now the real magic begins!* You may programmatically extend and augment the Guillotine API - for a fully customizable back-end.
 
-The use-cases are limitless, but rather than babbling about it - let's see it in action!
+The use-cases are limitless, and the quickest way to understand them is to see one in action.
 
-=== The age field
+=== Task: Add the age field
 
-We'll keep it simple. In a few steps, you'll add an `age` field to the Person content type and use the `dateofbirth` to calculate the result.
+In a few steps, you'll add an `age` field to the Person content type and use the `dateofbirth` to calculate the result.
 
-. Copy or move the `samples/guillotine/` folder to `src/main/resources/guillotine/`. You should then have the following TypeScript file ready:
+. *Add the extension* - Copy or move the `samples/guillotine/` folder to `src/main/resources/guillotine/`. You should then have the following TypeScript file ready:
 +
 ./src/main/resources/guillotine/guillotine.ts
-[source,TypeScript]
+[source,typescript]
 ----
 include::{sourcedir}/samples/guillotine/guillotine.ts[]
 ----
 +
 IMPORTANT: If your app was called something else than `com.example.myapp`, also replace `com_example_myapp_Person_Data` in this file. Otherwise, the `age` field will not be added.
-+
-. *Redeploy the application*. Guillotine requires the app to be redeployed (or restarted) to pick up changes to schemas and/or controllers. Stop your build (using control-c) and start it again:
+
+. *Redeploy the application* - Guillotine requires the app to be redeployed (or restarted) to pick up changes to schemas and/or controllers. Stop your build (using control-c) and start it again:
 +
   ^c
   enonic dev
-+
-. Back in Query Playground, run the following query: 
+
+. *Query the new field* - Back in Query Playground, run the following query:
 +
 .Query using the new field
-[source,GraphQL]
+[source,graphql]
 ----
 {
   guillotine {
@@ -318,11 +332,11 @@ IMPORTANT: If your app was called something else than `com.example.myapp`, also 
   }
 }
 ----
-+
-The response should now contain a new age field (pun intended), with a calculated value:
+
+. *Check the response* - The response should now contain a new age field (pun intended), with a calculated value:
 +
 .Query response
-[source,JSON]
+[source,json]
 ----
 {
   "data": {
@@ -348,17 +362,17 @@ The response should now contain a new age field (pun intended), with a calculate
 }
 ----
 
-As you have now seen, XP lets you execute https://developer.enonic.com/docs/code/stable/fundamentals/functions[server-side functions], where API augmentation is just the tip of the iceberg. You may also run background jobs, use the XP storage, or even build your own APIs from scratch. The possibilities are endless.
+As you have now seen, XP lets you execute https://developer.enonic.com/docs/code/stable/fundamentals/functions[server-side functions], where API augmentation is only the tip of the iceberg. You may also run background jobs, use the XP storage, or even build your own APIs from scratch. The possibilities are endless.
 
-== Public API
+== Task: Query the public API
 
-So far, you've been playing with the API via Content Studio. If you want to access the API endpoint directly on your sandbox, it's available at:
+So far, you've been playing with the API via Content Studio. The API endpoint is also available directly on your sandbox, at:
 
   \http://localhost:8080/api/com.enonic.app.guillotine:graphql
 
-The same endpoint serves all projects and branches. Outside Content Studio, you select them in the query itself, using the `project` and `branch` arguments:
-
-[source,GraphQL]
+. *Select the project and branch* - The same endpoint serves all projects and branches. Outside Content Studio, you select them in the query itself, using the `project` and `branch` arguments:
++
+[source,graphql]
 ----
 {
   guillotine(project: "intro", branch: "master") {
@@ -379,9 +393,11 @@ The same endpoint serves all projects and branches. Outside Content Studio, you 
   }
 }
 ----
-
++
 Use `master` for published items, and `draft` for work in progress. Content permissions still apply, so accessing the draft branch normally requires authentication.
 
+. *Run the query from a terminal* - The GraphQL API is accessed via the `HTTP POST` method, so visiting it in a regular browser will not work. Use cURL instead:
++
 .Running the query with cURL:
 [source,shell]
 ----
@@ -389,23 +405,22 @@ curl -X POST http://localhost:8080/api/com.enonic.app.guillotine:graphql \
   -H "Content-Type: application/json" \
   -d '{"query": "{ guillotine(project: \"intro\", branch: \"master\") { queryDsl(query: {term: {field: \"type\", value: {string: \"com.example.myapp:person\"}}}, first: 3, sort: {field: \"displayName\", direction: ASC}) { displayName _path } } }"}'
 ----
++
+The response contains the same three persons as in Query Playground.
 
-Remember, the GraphQL API is accessed via `HTTP POST` method, as such - visiting it in a regular browser will not work.
+TIP: The Chrome extension https://chrome.google.com/webstore/detail/altair-graphql-client/flnheeellpciglgpaodhkhmapeljopja[Altair] lets you browse any GraphQL API by pointing it to the API URL.
 
-TIP: The Chrome extension https://chrome.google.com/webstore/detail/altair-graphql-client/flnheeellpciglgpaodhkhmapeljopja[Altair^] lets you browse any GraphQL API simply by pointing it to the API URL.
+== Summary
+
+You did it! 🎉 You've created an Enonic XP sandbox, built your own app, run GraphQL queries, customized the API, and got to know the Enonic CLI.
 
 == Dive deeper
 
-🎉 Awesome! You made it to the end.
+None of the following is required, but it is where to go from here:
 
-In the process, you created an Enonic XP sandbox, built your own app, ran GraphQL queries, customized the API, and got to know the Enonic CLI.
-
-As your next step, take the https://developer.enonic.com/docs/content-modeling[Content modeling tutorial]. It builds on what you have learned here, and teaches you how to model your own content with form items, sets, rich text, mixins and permissions.
-
-Visit the https://developer.enonic.com/docs/cms[CMS reference documentation] to learn about content modeling and the CMS features.
-
-For more details on Enonic app development and platform extensions, visit the  https://developer.enonic.com/docs/code[Enonic Development Kit documentation].
-
-For hands on tutorials, visit the https://developer.enonic.com/docs/learn[Learn section].
+* Take the https://developer.enonic.com/docs/content-modeling[Content modeling tutorial]. It builds on what you have learned here, and teaches you how to model your own content with form items, sets, rich text, mixins and permissions.
+* Visit the https://developer.enonic.com/docs/cms[CMS reference documentation] to learn about content modeling and the CMS features.
+* For more details on Enonic app development and platform extensions, visit the https://developer.enonic.com/docs/code[Enonic Development Kit documentation].
+* For hands-on tutorials, visit the https://developer.enonic.com/docs/learn[Learn section].
 
 Bon voyage!

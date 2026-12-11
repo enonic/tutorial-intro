@@ -4,27 +4,27 @@
 :imagesdir: media/
 :sourcedir: ../
 
-Introduction to Content Studio, Content Types and Mixins.
+In this chapter, you'll explore the sample content in Content Studio, see how content types and mixins define its forms, and add a content type of your own.
 
 
-== Content Studio
+== Task: Open Content Studio
 
 https://market.enonic.com/vendors/enonic/content-studio[Content Studio] is the editorial interface used to create and manage content. It was pre-installed from https://market.enonic.com[Enonic Market] as a part of the `Essentials` template when you started the sandbox and can now be accessed from the XP menu.
 
-*Click btn:[Content Studio]* in the XP menu to launch it.
-
+. *Launch Content Studio* - Click btn:[Content Studio] in the XP menu.
++
 When your own application was started, it automatically created a CMS project called `Intro Project` and populated it with content. Content Studio will automatically open it, revealing the list of sample content.
-
++
 TIP: The current project is shown at the top left of Content Studio.
-
++
 image::content-studio-in-action.gif["Content Studio in action", width="1920w"]
+
+. *Open a person* - Expand the `Persons` folder, select an item and click btn:[Edit] in the menu bar, or via right click. When editing a Person content item, this is what the content editor looks like, including a preview on the right hand side.
++
+image::person.png["Person Form and preview", width="1440px"]
 
 
 == Content type: Person
-
-To edit an item, simply select it and click btn:[Edit] in the menu bar, or via right click. When editing a Person content item, this is what the content editor looks like, including a preview on the right hand side.
-
-image::person.png["Person Form and preview", width="1440px"]
 
 The person form comes from the content type definition, which is located within your app. Here is the definition, written in YAML:
 
@@ -116,16 +116,18 @@ When saved, the content JSON will include the mixin data, i.e. like this:
 NOTE: Mixin data are stored under the reserved `x` property, and then namespaced by application and schema name to prevent collisions. In this case, the application is `com.example.myapp` and the schema is `SoMe`.
 
 
-== Adding a new content type
+== Task: Add a new content type
 
-Finally, a practical exercise by adding the `Review` content type to your app. Allowing you to create reviews of movies.
+Finally, a practical exercise: add the `Review` content type to your app, so you can create reviews of movies.
 
-. From inside the `samples/` folder of your app, *copy or move* the `review/` folder to `src/main/resources/cms/content-types/`.
-. *Write a review*. Content Studio should pick up the changes immediately. From the Content navigation view click btn:[New], then select content type `Review` and start filling out the form fields in the new content item.
+. *Add the content type* - From inside the `samples/` folder of your app, copy or move the `review/` folder to `src/main/resources/cms/content-types/`.
+. *Write a review* - Content Studio should pick up the changes immediately. From the Content navigation view click btn:[New], then select content type `Review` and start filling out the form fields in the new content item.
 +
 image::review.png["Sample Review", width="737px"]
 
 
-== Next up
+== Summary
 
-You're now familiar with the XP sandbox, Content Studio, Content types, and Mixin schemas. In the following chapter, you'll get to play with <<api#, the Headless Content GraphQL API, aka Guillotine>>.
+You've explored the sample content in Content Studio, seen how the Person content type and the Social Media mixin define its form, and added a `Review` content type to your app.
+
+Next, you'll <<api#,query the content through the headless GraphQL API, aka Guillotine>>.
