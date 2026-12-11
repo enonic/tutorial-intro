@@ -1,19 +1,15 @@
 {
     "menuItems": [
       {
-        "title": "1 - Sandbox",
+        "title": "1 - Setup",
         "document": "setup"
       },
       {
-        "title": "2 - Application",
-        "document": "app"
-      },
-      {
-        "title": "3 - Content Studio",
+        "title": "2 - Content Studio",
         "document": "cms"
       },
       {
-        "title": "4 - GraphQL API",
+        "title": "3 - GraphQL API",
         "document": "api"
       }
     ]
