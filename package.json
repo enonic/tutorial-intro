@@ -17,7 +17,6 @@
     "@item-enonic-types/lib-thymeleaf": "^3.0.0",
     "@swc/core": "^1.16.22",
     "@types/node": "^26.6.11",
-    "browser-sync": "^3",
     "concurrently": "^10",
     "glob": "^15.0.0",
     "oxlint": "^1.97.0",
