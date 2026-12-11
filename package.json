@@ -2,6 +2,7 @@
   "name": "intro",
   "version": "1.0.0",
   "description": "Introduction to Enonic XP",
+  "private": true,
   "devDependencies": {
     "@enonic-types/core": "^8.1.2",
     "@enonic-types/global": "^8.1.4",
