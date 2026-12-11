@@ -441,11 +441,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#content_studio">Content Studio</a></li>
+<li><a href="#task_open_content_studio">Task: Open Content Studio</a></li>
 <li><a href="#content_type_person">Content type: Person</a></li>
 <li><a href="#mixin_social_media">Mixin: Social media</a></li>
-<li><a href="#adding_a_new_content_type">Adding a new content type</a></li>
-<li><a href="#next_up">Next up</a></li>
+<li><a href="#task_add_a_new_content_type">Task: Add a new content type</a></li>
+<li><a href="#summary">Summary</a></li>
 </ul>
 </div>
 </div>
@@ -453,19 +453,20 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Introduction to Content Studio, Content Types and Mixins.</p>
+<p>In this chapter, you&#8217;ll explore the sample content in Content Studio, see how content types and mixins define its forms, and add a content type of your own.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="content_studio"><a class="link" href="#content_studio">Content Studio</a></h2>
+<h2 id="task_open_content_studio"><a class="link" href="#task_open_content_studio">Task: Open Content Studio</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p><a href="https://market.enonic.com/vendors/enonic/content-studio">Content Studio</a> is the editorial interface used to create and manage content. It was pre-installed from <a href="https://market.enonic.com">Enonic Market</a> as a part of the <code>Essentials</code> template when you started the sandbox and can now be accessed from the XP menu.</p>
 </div>
-<div class="paragraph">
-<p><strong>Click <b class="button">Content Studio</b></strong> in the XP menu to launch it.</p>
-</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Launch Content Studio</strong> - Click <b class="button">Content Studio</b> in the XP menu.</p>
 <div class="paragraph">
 <p>When your own application was started, it automatically created a CMS project called <code>Intro Project</code> and populated it with content. Content Studio will automatically open it, revealing the list of sample content.</p>
 </div>
@@ -486,19 +487,22 @@ The current project is shown at the top left of Content Studio.
 <img src="media/content-studio-in-action.gif" alt="Content Studio in action" width="1920w">
 </div>
 </div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="content_type_person"><a class="link" href="#content_type_person">Content type: Person</a></h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>To edit an item, simply select it and click <b class="button">Edit</b> in the menu bar, or via right click. When editing a Person content item, this is what the content editor looks like, including a preview on the right hand side.</p>
-</div>
+</li>
+<li>
+<p><strong>Open a person</strong> - Expand the <code>Persons</code> folder, select an item and click <b class="button">Edit</b> in the menu bar, or via right click. When editing a Person content item, this is what the content editor looks like, including a preview on the right hand side.</p>
 <div class="imageblock">
 <div class="content">
 <img src="media/person.png" alt="Person Form and preview" width="1440px">
 </div>
 </div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="content_type_person"><a class="link" href="#content_type_person">Content type: Person</a></h2>
+<div class="sectionbody">
 <div class="paragraph">
 <p>The person form comes from the content type definition, which is located within your app. Here is the definition, written in YAML:</p>
 </div>
@@ -661,18 +665,18 @@ Mixin data are stored under the reserved <code>x</code> property, and then names
 </div>
 </div>
 <div class="sect1">
-<h2 id="adding_a_new_content_type"><a class="link" href="#adding_a_new_content_type">Adding a new content type</a></h2>
+<h2 id="task_add_a_new_content_type"><a class="link" href="#task_add_a_new_content_type">Task: Add a new content type</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Finally, a practical exercise by adding the <code>Review</code> content type to your app. Allowing you to create reviews of movies.</p>
+<p>Finally, a practical exercise: add the <code>Review</code> content type to your app, so you can create reviews of movies.</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>From inside the <code>samples/</code> folder of your app, <strong>copy or move</strong> the <code>review/</code> folder to <code>src/main/resources/cms/content-types/</code>.</p>
+<p><strong>Add the content type</strong> - From inside the <code>samples/</code> folder of your app, copy or move the <code>review/</code> folder to <code>src/main/resources/cms/content-types/</code>.</p>
 </li>
 <li>
-<p><strong>Write a review</strong>. Content Studio should pick up the changes immediately. From the Content navigation view click <b class="button">New</b>, then select content type <code>Review</code> and start filling out the form fields in the new content item.</p>
+<p><strong>Write a review</strong> - Content Studio should pick up the changes immediately. From the Content navigation view click <b class="button">New</b>, then select content type <code>Review</code> and start filling out the form fields in the new content item.</p>
 <div class="imageblock">
 <div class="content">
 <img src="media/review.png" alt="Sample Review" width="737px">
@@ -684,17 +688,20 @@ Mixin data are stored under the reserved <code>x</code> property, and then names
 </div>
 </div>
 <div class="sect1">
-<h2 id="next_up"><a class="link" href="#next_up">Next up</a></h2>
+<h2 id="summary"><a class="link" href="#summary">Summary</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>You&#8217;re now familiar with the XP sandbox, Content Studio, Content types, and Mixin schemas. In the following chapter, you&#8217;ll get to play with <a href="api.ahtml">the Headless Content GraphQL API, aka Guillotine</a>.</p>
+<p>You&#8217;ve explored the sample content in Content Studio, seen how the Person content type and the Social Media mixin define its form, and added a <code>Review</code> content type to your app.</p>
+</div>
+<div class="paragraph">
+<p>Next, you&#8217;ll <a href="api.ahtml">query the content through the headless GraphQL API, aka Guillotine</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 13:06:34 UTC
+Last updated 2026-12-11 13:42:22 UTC
 </div>
 </div>
 </body>

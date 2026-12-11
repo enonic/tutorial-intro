@@ -441,16 +441,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#install_cli">Install CLI</a></li>
-<li><a href="#create_a_sandbox">Create a sandbox</a></li>
-<li><a href="#sandbox_admin">Sandbox Admin</a></li>
-<li><a href="#create_an_app">Create an app</a>
-<ul class="sectlevel2">
-<li><a href="#project_structure">Project structure</a></li>
-</ul>
-</li>
-<li><a href="#build_and_deploy">Build and deploy</a></li>
-<li><a href="#moving_forward">Moving forward</a></li>
+<li><a href="#task_install_the_cli">Task: Install the CLI</a></li>
+<li><a href="#task_create_a_sandbox">Task: Create a sandbox</a></li>
+<li><a href="#task_create_an_app">Task: Create an app</a></li>
+<li><a href="#task_build_and_deploy">Task: Build and deploy</a></li>
+<li><a href="#summary">Summary</a></li>
 </ul>
 </div>
 </div>
@@ -458,32 +453,36 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Installing the CLI, setting up a local Enonic sandbox, and creating your first Enonic application.</p>
+<p>In this chapter, you&#8217;ll install the Enonic CLI, start a local Enonic sandbox, and create, build and deploy your first Enonic application.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="install_cli"><a class="link" href="#install_cli">Install CLI</a></h2>
+<h2 id="task_install_the_cli"><a class="link" href="#task_install_the_cli">Task: Install the CLI</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The <a href="https://developer.enonic.com/docs/enonic-cli" target="_blank" rel="noopener">Enonic Command Line Interface</a> is an essential tool for developers working with Enonic.</p>
+<p>The <a href="https://developer.enonic.com/docs/enonic-cli">Enonic Command Line Interface</a> (CLI) is an essential tool for developers working with Enonic.</p>
 </div>
-<div class="paragraph">
-<p>If you have <code>npm</code> on your device, run this command:</p>
-</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Install the CLI</strong> - If you have <code>npm</code> on your device, run this command:</p>
 <div class="literalblock">
 <div class="content">
 <pre>npm install -g @enonic/cli</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>If not, here are some <a href="https://developer.enonic.com/start" target="_blank" rel="noopener">alternative ways to install Enonic CLI</a></p>
+<p>If not, use one of the <a href="https://developer.enonic.com/start">alternative ways to install Enonic CLI</a>.</p>
 </div>
+</li>
+<li>
+<p><strong>Verify the installation</strong> - Run <code>enonic -v</code>. This should output the version of your installed CLI.</p>
 <div class="paragraph">
-<p>To verify that the CLI has been installed, run <code>enonic -v</code>. This should output the version of your installed CLI.</p>
+<p>To see all available options, run <code>enonic</code>.</p>
 </div>
-<div class="paragraph">
-<p>To see all available options, simply run <code>enonic</code>.</p>
+</li>
+</ol>
 </div>
 <div class="admonitionblock tip">
 <table>
@@ -500,11 +499,15 @@ To upgrade, use <code>enonic latest</code>. If there are new versions you will s
 </div>
 </div>
 <div class="sect1">
-<h2 id="create_a_sandbox"><a class="link" href="#create_a_sandbox">Create a sandbox</a></h2>
+<h2 id="task_create_a_sandbox"><a class="link" href="#task_create_a_sandbox">Task: Create a sandbox</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>A <a href="https://developer.enonic.com/docs/xp/stable/development/sandboxes" target="_blank" rel="noopener">sandbox</a> is a local development instance of the platform - Enonic XP. Create and start a sandbox called <code>mysandbox</code> by running this command in your terminal:</p>
+<p>A <a href="https://developer.enonic.com/docs/xp/stable/development/sandboxes">sandbox</a> is a local development instance of the platform - Enonic XP.</p>
 </div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Create and start the sandbox</strong> - Create and start a sandbox called <code>mysandbox</code> by running this command in your terminal:</p>
 <div class="literalblock">
 <div class="content">
 <pre>enonic sandbox create mysandbox -t essentials -f</pre>
@@ -522,17 +525,9 @@ To upgrade, use <code>enonic latest</code>. If there are new versions you will s
 </tr>
 </table>
 </div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="sandbox_admin"><a class="link" href="#sandbox_admin">Sandbox Admin</a></h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>Sandbox instances have a special web interface. Open <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a> in your browser (or just click the link).</p>
-</div>
-<div class="paragraph">
-<p>You should now see the XP boot page:</p>
-</div>
+</li>
+<li>
+<p><strong>Open the boot page</strong> - Sandbox instances have a special web interface. Open <a href="http://localhost:8080">http://localhost:8080</a> in your browser. You should now see the XP boot page:</p>
 <div class="imageblock">
 <div class="content">
 <img src="media/xp-boot.png" alt="The XP boot page" width="1024px">
@@ -540,11 +535,11 @@ To upgrade, use <code>enonic latest</code>. If there are new versions you will s
 <div class="title">Figure 1. XP Boot page</div>
 </div>
 <div class="paragraph">
-<p>The boot page provides an overview of the sandbox, including installed application, as well as the <a href="https://developer.enonic.com/docs/xp/stable/deployment/config" target="_blank" rel="noopener">standard configuration files</a>.</p>
+<p>The boot page provides an overview of the sandbox, including installed applications, as well as the <a href="https://developer.enonic.com/docs/xp/stable/deployment/config">standard configuration files</a>.</p>
 </div>
-<div class="paragraph">
-<p>Click <b class="button">Log In as Guest</b> to open the XP admin dashboard. You should now see something like this:</p>
-</div>
+</li>
+<li>
+<p><strong>Log in to the admin dashboard</strong> - Click <b class="button">Log In as Guest</b> to open the XP admin dashboard. You should now see something like this:</p>
 <div class="imageblock">
 <div class="content">
 <img src="media/xp-dashboard.png" alt="The XP admin dashboard" width="1708w">
@@ -552,7 +547,7 @@ To upgrade, use <code>enonic latest</code>. If there are new versions you will s
 <div class="title">Figure 2. The XP admin dashboard</div>
 </div>
 <div class="paragraph">
-<p>You are now on the admin dashboard. The right hand menu (aka <code>XP menu</code>) enables navigation between admin tools. Admin tools may be injected as extensions via applications.</p>
+<p>The right hand menu (aka <code>XP menu</code>) enables navigation between admin tools. Admin tools may be injected as extensions via applications.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -566,20 +561,27 @@ If things don&#8217;t look exactly the same, don&#8217;t worry. In every new ver
 </tr>
 </table>
 </div>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Leave the sandbox running in this terminal window.</p>
+</div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="create_an_app"><a class="link" href="#create_an_app">Create an app</a></h2>
+<h2 id="task_create_an_app"><a class="link" href="#task_create_an_app">Task: Create an app</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>The expression "There&#8217;s an app for that" fits well with Enonic. When you created the sandbox, several applications were automatically installed (based on the <code>Essentials</code> template), which extended the platform&#8217;s capabilities.</p>
 </div>
 <div class="paragraph">
-<p><a href="https://developer.enonic.com/docs/platform/stable/apps" target="_blank" rel="noopener">Enonic apps</a> are containers for content schemas, as well as code and platform extensions, which we will dive into later.</p>
+<p><a href="https://developer.enonic.com/docs/platform/stable/apps">Enonic apps</a> are containers for content schemas, as well as code and platform extensions, which you will meet later in this tutorial.</p>
 </div>
-<div class="paragraph">
-<p><strong>Open a new terminal window</strong> and create your first Enonic app by running this command:</p>
-</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Create the app</strong> - Open a new terminal window and create your first Enonic app by running this command:</p>
 <div class="literalblock">
 <div class="content">
 <pre>enonic create com.example.myapp -r tutorial-intro -s mysandbox</pre>
@@ -611,16 +613,14 @@ If things don&#8217;t look exactly the same, don&#8217;t worry. In every new ver
 <i class="fa icon-tip" title="Tip"></i>
 </td>
 <td class="content">
-A pre-compiled standard version of this app is also available on <a href="https://market.enonic.com/vendors/enonic/introduction" target="_blank" rel="noopener">Enonic Market</a>.
+A pre-compiled standard version of this app is also available on <a href="https://market.enonic.com/vendors/enonic/introduction">Enonic Market</a>.
 </td>
 </tr>
 </table>
 </div>
-<div class="sect2">
-<h3 id="project_structure"><a class="link" href="#project_structure">Project structure</a></h3>
-<div class="paragraph">
-<p>Inside the <code>myapp</code> directory, you should now have a file structure looking something like this:</p>
-</div>
+</li>
+<li>
+<p><strong>Inspect the project structure</strong> - Inside the <code>myapp</code> directory, you should now have a file structure looking something like this:</p>
 <div class="listingblock">
 <div class="title">Selected files from the app code:</div>
 <div class="content">
@@ -675,15 +675,18 @@ src/
 </tr>
 </table>
 </div>
+</li>
+</ol>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="build_and_deploy"><a class="link" href="#build_and_deploy">Build and deploy</a></h2>
+<h2 id="task_build_and_deploy"><a class="link" href="#task_build_and_deploy">Task: Build and deploy</a></h2>
 <div class="sectionbody">
-<div class="paragraph">
-<p>Assuming <code>mysandbox</code> is still running in another Terminal window, run these commands:</p>
-</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Start dev mode</strong> - With <code>mysandbox</code> still running in the other terminal window, run these commands:</p>
 <div class="literalblock">
 <div class="content">
 <pre>cd myapp
@@ -693,16 +696,9 @@ enonic dev</pre>
 <div class="paragraph">
 <p>The last command (<code>dev</code>) will build the app, deploy it to <code>mysandbox</code>, and start continuously watching for changes in the source code, automatically deploying the changes without you having to rebuild/redeploy the app after each change.</p>
 </div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>The initial build may take a while.  Look for these lines to confirm it has completed:</p>
-</div>
+</li>
+<li>
+<p><strong>Verify the build</strong> - The initial build may take a while. Look for these lines to confirm it has completed:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code>Waiting for changes to input files...
@@ -710,24 +706,26 @@ enonic dev</pre>
 &gt; :dev</code></pre>
 </div>
 </div>
-</td>
-</tr>
-</table>
+</li>
+</ol>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="moving_forward"><a class="link" href="#moving_forward">Moving forward</a></h2>
+<h2 id="summary"><a class="link" href="#summary">Summary</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>You&#8217;re now familiar with the CLI and sandboxes, and have created and built your very own application. In the next chapter you&#8217;ll get familiar with <a href="cms.ahtml">Content Studio and content modelling</a>.</p>
+<p>You&#8217;ve installed the Enonic CLI, started a local sandbox, and created, built and deployed your very own application.</p>
+</div>
+<div class="paragraph">
+<p>Next, you&#8217;ll <a href="cms.ahtml">get familiar with Content Studio and content modeling</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 13:06:34 UTC
+Last updated 2026-12-11 13:42:22 UTC
 </div>
 </div>
 </body>

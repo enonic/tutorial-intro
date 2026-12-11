@@ -496,14 +496,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="paragraph">
-<p>The first step is to <a href="setup.ahtml">crank up the developer environment</a>.</p>
+<p>The first step is to <a href="setup.ahtml">set up the developer environment</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 13:06:34 UTC
+Last updated 2026-12-11 13:42:22 UTC
 </div>
 </div>
 </body>
