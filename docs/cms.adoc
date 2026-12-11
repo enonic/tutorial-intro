@@ -17,7 +17,7 @@ When your own application was started, it automatically created a CMS project ca
 
 TIP: The current project is shown at the top left of Content Studio.
 
-image::content-studio-in-action.gif["Content Studio with in action", width="1920w"]
+image::content-studio-in-action.gif["Content Studio in action", width="1920w"]
 
 
 == Content type: Person
@@ -26,7 +26,7 @@ To edit an item, simply select it and click btn:[Edit] in the menu bar, or via r
 
 image::person.png["Person Form and preview", width="1440px"]
 
-The person form comes from the content type definition, which us located within your app. Here is the definition, written in YAML:
+The person form comes from the content type definition, which is located within your app. Here is the definition, written in YAML:
 
 ./src/main/resources/cms/content-types/person/person.yaml
 [source,yaml]
@@ -48,7 +48,7 @@ When you create person content, it is stored as JSON, and looks something like t
     "createdTime": "2018-07-02T15:33:45.160Z",
     "modifiedTime": "2026-07-15T14:49:10.004Z",
     "owner": "user:system:su",
-    "type": "com.enonic.app.intro:person",
+    "type": "com.example.myapp:person",
     "displayName": "Morgan Floatman",
     "language": "en",
     "valid": true,
@@ -59,7 +59,7 @@ When you create person content, it is stored as JSON, and looks something like t
         "dateofbirth": "1937-06-01"
     },
     "x": {
-        "com-enonic-app-intro": {
+        "com-example-myapp": {
             "SoMe": {}
         }
     },
@@ -102,7 +102,7 @@ When saved, the content JSON will include the mixin data, i.e. like this:
 ----
 {
   "x": {
-      "com-enonic-app-intro": {
+      "com-example-myapp": {
           "SoMe": {
               "imdb": "https://www.imdb.com/name/nm0000151/",
               "twitter": "@morgan_freeman",

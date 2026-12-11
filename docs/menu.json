@@ -11,6 +11,10 @@
       {
         "title": "3 - GraphQL API",
         "document": "api"
+      },
+      {
+        "title": "Demo",
+        "document": "demo"
       }
     ]
 }
