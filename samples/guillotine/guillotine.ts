@@ -1,7 +1,9 @@
+import type { Extensions, GraphQL } from "@enonic-types/guillotine";
+
 // Using the Person data type
 const personType = "com_example_myapp_Person_Data";
 
-export const extensions = (graphQL) => {
+export const extensions = (graphQL: GraphQL): Extensions => {
   return {
     creationCallbacks: {
       [personType]: function (params) {

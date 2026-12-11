@@ -24,7 +24,7 @@ Primary commands:
 - `enonic project deploy` — build and deploy the jar to the sandbox.
 - `enonic project sandbox` — re-associate or switch the connected sandbox.
 
-The server code is **TypeScript**, compiled to `build/resources/main` by `tsdown` (config: `tsdown.config.ts`, one output `.js` per source
+The server code is **TypeScript**, compiled to `build/resources/main` by `tsdown` (config: `tsdown.config.mts`, one output `.js` per source
 file with the tree intact). Gradle drives npm via the `com.github.node-gradle.node` plugin: `npmBuild` (→ `jar`) runs `npm run build`, and
 `npmCheck` (→ `check`) runs `tsc --noEmit` + oxlint. `processResources` excludes `*.ts`/`*.tsx`/`*.json`/`.gitkeep` so only the compiled
 `.js` plus the copied descriptors land in the jar. You can run the toolchain directly (no sandbox needed) from the repo root: `npm install`,
@@ -95,7 +95,7 @@ deprecated lowercase method names.
 
 ## TypeScript build configs
 
-- Root `tsconfig.json` configures the build tooling only (`tsdown.config.ts`); it excludes `src/`.
+- Root `tsconfig.json` configures the build tooling only (`tsdown.config.mts`); it excludes `src/`.
 - `src/main/resources/tsconfig.json` is the server config: `paths` map `/lib/xp/*` → `@enonic-types/lib-*`, `/lib/enonic/asset` →
   `@enonic-types/lib-asset`, `/lib/*` → `@item-enonic-types/lib-*`, and `/*` → app-local resources. `@enonic-types/global` provides the
   runtime globals (`app`, `log`, `resolve`, `__`).

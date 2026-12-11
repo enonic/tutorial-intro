@@ -1,3 +1,5 @@
+import {existsSync} from 'node:fs';
+
 import {globSync} from 'glob';
 import {defineConfig} from 'tsdown';
 import {transform} from '@swc/core';
@@ -20,15 +22,21 @@ function entries(dir: string, exts: string, ignore: string[] = []): Record<strin
     );
 }
 
-const serverEntry = entries(SRC, '{ts,js}', [`${SRC_ASSETS}/**`]);
-const assetEntry = entries(SRC_ASSETS, '{tsx,ts,jsx,js}');
+const serverEntry = entries(SRC, '{ts,js}', ['**/*.d.ts', `${SRC_ASSETS}/**`]);
+const assetEntry = entries(SRC_ASSETS, '{tsx,ts,jsx,js}', ['**/*.d.ts']);
 
-// XP runtime libraries are provided by the platform — never bundle them.
-const xpExternal = [
-    '/lib/enonic/asset',
-    '/lib/thymeleaf',
-    /^\/lib\/xp\//,
-];
+const SRC_EXTS = ['.ts', '.tsx', '.js', '.jsx'];
+const appSourceCache = new Map<string, boolean>();
+function isAppSource(id: string): boolean {
+    let hit = appSourceCache.get(id);
+    if (hit === undefined) {
+        hit = SRC_EXTS.some(ext => existsSync(`${SRC}${id}${ext}`) || existsSync(`${SRC}${id}/index${ext}`));
+        appSourceCache.set(id, hit);
+    }
+    return hit;
+}
+const isRuntimeModule = (id: string, _importer: string | undefined, isResolved: boolean): boolean =>
+    !isResolved && id.startsWith('/') && !isAppSource(id);
 
 // Nashorn (XP's server-side JS engine) lacks ES2015 destructuring, but Oxc —
 // tsdown's transformer — can't target below es2015. Re-lower the bundled server
@@ -66,16 +74,12 @@ export default defineConfig([
         plugins: [nashornEs5],
         tsconfig: `${SRC}/tsconfig.json`,
         inputOptions: {
-            external: xpExternal,
+            external: isRuntimeModule,
             resolve: {
                 mainFields: ['module', 'main'],
             },
         },
         outputOptions: {
-            // XP loads server scripts by their `.js` resource path (e.g. main.js,
-            // /lib/info.js from site.yaml). Rolldown defaults CJS entries to `.cjs`,
-            // which XP never runs — force `.js` so the entry point and controllers load.
-            entryFileNames: '[name].js',
             chunkFileNames: '_chunks/[name]-[hash].js',
         },
     }] : []),
@@ -83,7 +87,7 @@ export default defineConfig([
         entry: assetEntry,
         outDir: DST_ASSETS,
         format: 'esm' as const,
-        target: 'es2015',
+        target: 'es2023',
         platform: 'browser' as const,
         clean: false,
         dts: false,
