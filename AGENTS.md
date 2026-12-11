@@ -13,8 +13,7 @@ The source code is available on https://github.com/enonic/tutorial-intro
 
 In the file gradle.properties, if appName has changed from com.enonic.app.intro, this description should be updated, as you are currently
 in a new application that was created from the tutorial. The docs/ and samples/ folders belong to the tutorial and should be removed in
-derived projects, together with `.github/workflows/enonic-docgen.yml` and `.github/workflows/enonic-gradle.yml`, which publish the
-tutorial docs and release this app.
+derived projects. `enonic create` already leaves out the `.github/` folder, whose workflows build, publish and release this app.
 
 ## Build system
 
@@ -160,7 +159,7 @@ it by hardcoding app IDs in the exported data.
 
 Under `src/main/resources/`:
 
-- `application.yaml` — top-level app manifest (`kind: "Application"`, title, description, vendor).
+- `enonic.yaml` — top-level app manifest (`kind: "Application"`, title, description, vendor).
 - `cms/` — all schemas the CMS cares about:
     - `site.yaml` — portal mappings (controllers matched by content type) and mounted Universal APIs (`apis:`, e.g. `asset`).
     - `cms.yaml` — app-level mixin bindings (which content types get which mixin fields).
