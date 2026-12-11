@@ -20,5 +20,5 @@ This guide will show you how to:
 
 image::ready-set-code.svg["Ready...Set...Code!", width=720px]
 
-The first step is to <<setup#, crank up the developer environment>>.
+The first step is to <<setup#,set up the developer environment>>.
 

@@ -4,75 +4,74 @@
 :imagesdir: media/
 :sourcedir: ../
 
-Installing the CLI, setting up a local Enonic sandbox, and creating your first Enonic application.
+In this chapter, you'll install the Enonic CLI, start a local Enonic sandbox, and create, build and deploy your first Enonic application.
 
-== Install CLI
+== Task: Install the CLI
 
-The https://developer.enonic.com/docs/enonic-cli[Enonic Command Line Interface^] is an essential tool for developers working with Enonic.
+The https://developer.enonic.com/docs/enonic-cli[Enonic Command Line Interface] (CLI) is an essential tool for developers working with Enonic.
 
-If you have `npm` on your device, run this command:
-
+. *Install the CLI* - If you have `npm` on your device, run this command:
++
   npm install -g @enonic/cli
++
+If not, use one of the https://developer.enonic.com/start[alternative ways to install Enonic CLI].
 
-If not, here are some https://developer.enonic.com/start[alternative ways to install Enonic CLI^]
-
-To verify that the CLI has been installed, run `enonic -v`. This should output the version of your installed CLI.
-
-To see all available options, simply run `enonic`.
+. *Verify the installation* - Run `enonic -v`. This should output the version of your installed CLI.
++
+To see all available options, run `enonic`.
 
 TIP: To upgrade, use `enonic latest`. If there are new versions you will see instructions on how to upgrade.
 
-== Create a sandbox
+== Task: Create a sandbox
 
-A https://developer.enonic.com/docs/xp/stable/development/sandboxes[sandbox^] is a local development instance of the platform - Enonic XP. Create and start a sandbox called `mysandbox` by running this command in your terminal:
+A https://developer.enonic.com/docs/xp/stable/development/sandboxes[sandbox] is a local development instance of the platform - Enonic XP.
 
+. *Create and start the sandbox* - Create and start a sandbox called `mysandbox` by running this command in your terminal:
++
   enonic sandbox create mysandbox -t essentials -f
-
++
 NOTE: `-f` flag will force using the most recent release of Enonic XP and automatically start the sandbox.
 
-== Sandbox Admin
-
-Sandbox instances have a special web interface. Open http://localhost:8080[http://localhost:8080^] in your browser (or just click the link).
-
-You should now see the XP boot page:
-
+. *Open the boot page* - Sandbox instances have a special web interface. Open http://localhost:8080[http://localhost:8080] in your browser. You should now see the XP boot page:
++
 .XP Boot page
 image::xp-boot.png[The XP boot page, 1024px]
++
+The boot page provides an overview of the sandbox, including installed applications, as well as the https://developer.enonic.com/docs/xp/stable/deployment/config[standard configuration files].
 
-The boot page provides an overview of the sandbox, including installed application, as well as the https://developer.enonic.com/docs/xp/stable/deployment/config[standard configuration files^].
-
-Click btn:[Log In as Guest] to open the XP admin dashboard. You should now see something like this:
-
+. *Log in to the admin dashboard* - Click btn:[Log In as Guest] to open the XP admin dashboard. You should now see something like this:
++
 .The XP admin dashboard
 image::xp-dashboard.png[The XP admin dashboard, 1708w]
-
-You are now on the admin dashboard. The right hand menu (aka `XP menu`) enables navigation between admin tools. Admin tools may be injected as extensions via applications.
-
++
+The right hand menu (aka `XP menu`) enables navigation between admin tools. Admin tools may be injected as extensions via applications.
++
 NOTE: If things don't look exactly the same, don't worry. In every new version of XP the background picture gets updated. Also, admin dashboard is automatically localized - based on your browsers preferred language.
 
-== Create an app
+Leave the sandbox running in this terminal window.
+
+== Task: Create an app
 
 The expression "There's an app for that" fits well with Enonic. When you created the sandbox, several applications were automatically installed (based on the `Essentials` template), which extended the platform's capabilities.
 
-https://developer.enonic.com/docs/platform/stable/apps[Enonic apps^] are containers for content schemas, as well as code and platform extensions, which we will dive into later.
+https://developer.enonic.com/docs/platform/stable/apps[Enonic apps] are containers for content schemas, as well as code and platform extensions, which you will meet later in this tutorial.
 
-*Open a new terminal window* and create your first Enonic app by running this command:
-
+. *Create the app* - Open a new terminal window and create your first Enonic app by running this command:
++
   enonic create com.example.myapp -r tutorial-intro -s mysandbox
-
++
 This command will:
-
++
 * use the GitHub repo `github.com/enonic/tutorial-intro` as a starter
 * to create an app called `com.example.myapp`
 * in the directory `myapp` setting version number to `1.0.0-SNAPSHOT`
 * and link it to `mysandbox` which you created earlier
 
-TIP: A pre-compiled standard version of this app is also available on https://market.enonic.com/vendors/enonic/introduction[Enonic Market^].
++
+TIP: A pre-compiled standard version of this app is also available on https://market.enonic.com/vendors/enonic/introduction[Enonic Market].
 
-=== Project structure
-
-Inside the `myapp` directory, you should now have a file structure looking something like this:
-
+. *Inspect the project structure* - Inside the `myapp` directory, you should now have a file structure looking something like this:
++
 .Selected files from the app code:
 [source,files]
 ----
@@ -90,7 +89,6 @@ src/
    lib/ <7>
    enonic.yaml <8>
 ----
-
 <1> The documentation you are reading now
 <2> Code samples that will be used in this guide
 <3> Static assets for sample preview
@@ -100,26 +98,26 @@ src/
 <7> https://developer.enonic.com/docs/code/stable/fundamentals/functions[Sample preview code]
 <8> App details
 
-== Build and deploy
 
-Assuming `mysandbox` is still running in another Terminal window, run these commands:
+== Task: Build and deploy
 
+. *Start dev mode* - With `mysandbox` still running in the other terminal window, run these commands:
++
   cd myapp
   enonic dev
-
++
 The last command (`dev`) will build the app, deploy it to `mysandbox`, and start continuously watching for changes in the source code, automatically deploying the changes without you having to rebuild/redeploy the app after each change.
 
-[NOTE]
-====
-The initial build may take a while.  Look for these lines to confirm it has completed:
-
+. *Verify the build* - The initial build may take a while. Look for these lines to confirm it has completed:
++
 ```
 Waiting for changes to input files...
 │···············│ 0% EXECUTING [31s]
 > :dev
 ```
-====
 
-== Moving forward
+== Summary
 
-You're now familiar with the CLI and sandboxes, and have created and built your very own application. In the next chapter you'll get familiar with <<cms#, Content Studio and content modelling>>.
+You've installed the Enonic CLI, started a local sandbox, and created, built and deployed your very own application.
+
+Next, you'll <<cms#,get familiar with Content Studio and content modeling>>.
