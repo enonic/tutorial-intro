@@ -398,7 +398,9 @@ TIP: The Chrome extension https://chrome.google.com/webstore/detail/altair-graph
 
 🎉 Awesome! You made it to the end.
 
-In the process, you created an Enonic XP sandbox, built and customized your own app, ran GraphQL queries, and got to know the Enonic CLI.
+In the process, you created an Enonic XP sandbox, built your own app, ran GraphQL queries, customized the API, and got to know the Enonic CLI.
+
+As your next step, take the https://developer.enonic.com/docs/content-modeling[Content modeling tutorial]. It builds on what you have learned here, and teaches you how to model your own content with form items, sets, rich text, mixins and permissions.
 
 Visit the https://developer.enonic.com/docs/cms[CMS reference documentation] to learn about content modeling and the CMS features.
 
