@@ -350,6 +350,60 @@ The response should now contain a new age field (pun intended), with a calculate
 
 As you have now seen, XP lets you execute https://developer.enonic.com/docs/code/stable/fundamentals/functions[server-side functions], where API augmentation is just the tip of the iceberg. You may also run background jobs, use the XP storage, or even build your own APIs from scratch. The possibilities are endless.
 
-== One last thing
+== Public API
 
-With GraphQL queries flowing from your fingertips. It's time for the big finale where you <<deploy#, deploy your app to the Enonic cloud>>.
+So far, you've been playing with the API via Content Studio. If you want to access the API endpoint directly on your sandbox, it's available at:
+
+  \http://localhost:8080/api/com.enonic.app.guillotine:graphql
+
+The same endpoint serves all projects and branches. Outside Content Studio, you select them in the query itself, using the `project` and `branch` arguments:
+
+[source,GraphQL]
+----
+{
+  guillotine(project: "intro", branch: "master") {
+    queryDsl(query: {
+      term: {
+        field: "type",
+        value: {
+          string: "com.example.myapp:person"
+        }
+      }
+    }, first: 3, sort: {
+      field: "displayName",
+      direction: ASC
+    }) {
+      displayName
+      _path
+    }
+  }
+}
+----
+
+Use `master` for published items, and `draft` for work in progress. Content permissions still apply, so accessing the draft branch normally requires authentication.
+
+.Running the query with cURL:
+[source,shell]
+----
+curl -X POST http://localhost:8080/api/com.enonic.app.guillotine:graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ guillotine(project: \"intro\", branch: \"master\") { queryDsl(query: {term: {field: \"type\", value: {string: \"com.example.myapp:person\"}}}, first: 3, sort: {field: \"displayName\", direction: ASC}) { displayName _path } } }"}'
+----
+
+Remember, the GraphQL API is accessed via `HTTP POST` method, as such - visiting it in a regular browser will not work.
+
+TIP: The Chrome extension https://chrome.google.com/webstore/detail/altair-graphql-client/flnheeellpciglgpaodhkhmapeljopja[Altair^] lets you browse any GraphQL API simply by pointing it to the API URL.
+
+== Dive deeper
+
+🎉 Awesome! You made it to the end.
+
+In the process, you created an Enonic XP sandbox, built and customized your own app, ran GraphQL queries, and got to know the Enonic CLI.
+
+Visit the https://developer.enonic.com/docs/cms[CMS reference documentation] to learn about content modeling and the CMS features.
+
+For more details on Enonic app development and platform extensions, visit the  https://developer.enonic.com/docs/code[Enonic Development Kit documentation].
+
+For hands on tutorials, visit the https://developer.enonic.com/docs/learn[Learn section].
+
+Bon voyage!
