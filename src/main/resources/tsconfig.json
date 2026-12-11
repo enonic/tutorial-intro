@@ -10,7 +10,32 @@
     "assets/**/*.*"
   ],
   "compilerOptions": {
+    "target": "ES2015",
+    "lib": [
+      "ES5"
+    ],
     "paths": {
+      "/lib/xp/cluster": [
+        "../../../node_modules/@enonic-types/lib-cluster/cluster"
+      ],
+      "/lib/xp/content": [
+        "../../../node_modules/@enonic-types/lib-content/content"
+      ],
+      "/lib/xp/context": [
+        "../../../node_modules/@enonic-types/lib-context/context"
+      ],
+      "/lib/xp/export": [
+        "../../../node_modules/@enonic-types/lib-export/export"
+      ],
+      "/lib/xp/portal": [
+        "../../../node_modules/@enonic-types/lib-portal/portal"
+      ],
+      "/lib/xp/project": [
+        "../../../node_modules/@enonic-types/lib-project/project"
+      ],
+      "/lib/xp/task": [
+        "../../../node_modules/@enonic-types/lib-task/task"
+      ],
       "/lib/xp/*": [
         "../../../node_modules/@enonic-types/lib-*"
       ],

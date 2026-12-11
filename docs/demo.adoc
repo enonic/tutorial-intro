@@ -1,0 +1,93 @@
+= Running the demo
+:toc: right
+:experimental:
+:imagesdir: media/
+
+On this page, you'll get the sample content from this tutorial running without going through the chapters.
+It takes a few minutes and gives you a local Enonic XP instance with the Movie DB sample content, ready to inspect in Content Studio and query through https://market.enonic.com/vendors/enonic/guillotine[Guillotine], the GraphQL API.
+
+TIP: Want to learn how each part works? Start with the <<setup#,first chapter>> of the tutorial instead.
+
+To run the demo you will need the https://developer.enonic.com/start[Enonic CLI].
+
+== Task: Start Enonic
+
+The demo runs in its own sandbox, a local instance of Enonic XP.
+
+. *Create the demo sandbox* - Run this command in your terminal. It works from any folder:
++
+[source,shell]
+----
+enonic sandbox create demo_intro -t intro -f
+----
++
+The `intro` template installs Content Studio, the Guillotine GraphQL API and the https://market.enonic.com/vendors/enonic/introduction[Introduction app] from Enonic Market. The `-f` flag accepts the defaults for the remaining prompts, including the latest version of Enonic XP, and starts the sandbox.
++
+NOTE: The demo uses its own sandbox (`+demo_intro+`), separate from the `mysandbox` sandbox used in the chapters. All sandboxes share port `8080` by default, so stop any other running sandbox before starting this one.
+
+. *Verify that the sandbox is running* - Wait for the terminal to report that Enonic XP has started, then open http://localhost:8080[http://localhost:8080]. The XP boot page appears.
++
+On first startup, the Introduction app creates the `Intro Project` (`intro`) content project, imports the sample movies, persons, articles and playlists, and publishes them.
+
+Leave the sandbox running in this terminal window. To stop it, press kbd:[ctrl-c]. To start it again later, run `enonic sandbox start demo_intro` from any folder.
+
+== Task: Explore the content and GraphQL API
+
+. *Inspect the content in Content Studio* - On the boot page, click btn:[Log In as Guest], then open `XP menu` -> `Content Studio`.
++
+Content Studio opens `Intro Project`, showing the `Movies`, `Persons`, `Articles` and `Playlists` folders. Open a person or a movie to inspect its form, its preview and its `Social Media` mixin tab.
+
+. *Query the content in Query Playground* - Click the GraphQL icon in Content Studio's left-hand menu, and run this query:
++
+[source,graphql]
+----
+{
+  guillotine {
+    queryDsl(query: {
+      term: {
+        field: "type",
+        value: {
+          string: "com.enonic.app.intro:person"
+        }
+      }
+    }, first: 3, sort: {
+      field: "displayName",
+      direction: ASC
+    }) {
+      displayName
+      _path
+      ... on com_enonic_app_intro_Person {
+        data {
+          dateofbirth
+        }
+      }
+    }
+  }
+}
+----
++
+The response returns Bob Gondola, Brad Pittless and Bruce Wheezis, with their paths and dates of birth.
+
+. *Test the public HTTP endpoint* - Because the app published the content to `master` in a project with public read access, you can also query the API directly from a terminal without authentication:
++
+[source,shell]
+----
+curl -X POST http://localhost:8080/api/com.enonic.app.guillotine:graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ guillotine(project: \"intro\", branch: \"master\") { get(key: \"/persons/bob-gondola\") { displayName _path } } }"}'
+----
++
+The response contains the display name and path of Bob Gondola.
+
+== How it works
+
+The demo and the tutorial use the same application, in two different ways:
+
+Demo:: The `intro` template installs the released Introduction app from Enonic Market under its own name, `com.enonic.app.intro`. That is why the content type in the query above is `com.enonic.app.intro:person`.
+Tutorial:: You create your own app from the same source code and give it your own name, such as `com.example.myapp`. The queries in the chapters use that name instead.
+
+In both cases, the app contains the content types and the exported sample content. On first startup, it creates the `intro` project, imports the content and publishes it. If the project already exists, your edits are left untouched.
+
+The demo shows the app as it is released. It does not include the `Review` content type or the calculated `age` field, since you build both yourself in the tutorial.
+
+Each part is explained step by step in the tutorial, starting with <<setup#,setting up your environment>>.

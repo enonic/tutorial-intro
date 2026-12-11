@@ -1,0 +1,7 @@
+[versions]
+asset = "2.0.1"
+thymeleaf = "3.0.1"
+
+[libraries]
+asset = { module = "com.enonic.lib:lib-asset", version.ref = "asset" }
+thymeleaf = { module = "com.enonic.lib:lib-thymeleaf", version.ref = "thymeleaf" }

@@ -3,7 +3,8 @@
   // It should ignore all actual source files.
   // https://www.typescriptlang.org/tsconfig
   "include": [
-    "**/*.ts"
+    "**/*.ts",
+    "**/*.mts"
   ],
   "exclude": [
     "**/*.d.ts",

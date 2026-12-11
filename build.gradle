@@ -13,8 +13,8 @@ dependencies {
     include xplibs.export
     include xplibs.project
     include xplibs.task
-    include "com.enonic.lib:lib-asset:2.0.1"
-    include "com.enonic.lib:lib-thymeleaf:3.0.1"
+    include libs.asset
+    include libs.thymeleaf
 }
 
 repositories {
@@ -49,8 +49,7 @@ tasks.register( 'npmBuild', NpmTask ) {
     dependsOn npmInstall
     environment = ['FORCE_COLOR'          : 'true',
                    'LOG_LEVEL_FROM_GRADLE': gradle.startParameter.logLevel.toString(),
-                   'NODE_ENV'             : project.hasProperty( 'dev' ) || project.hasProperty( 'development' ) ? 'development' :
-                       'production'
+                   'NODE_ENV'             : project.findProperty( 'env' ) == 'dev' ? 'development' : 'production'
     ]
     inputs.dir 'src/main/resources'
     outputs.dir 'build/resources/main'
