@@ -3,6 +3,7 @@
 :experimental:
 :imagesdir: media/
 :sourcedir: ../
+include::.variables.adoc[]
 
 In this chapter, you'll query the sample content through the headless GraphQL content API, request scaled images, and extend the API with a field of your own.
 
@@ -26,14 +27,14 @@ Want to know more about GraphQL in general? Visit the https://graphql.org[offici
 
 The tasks below use example queries to fetch the sample content.
 
-IMPORTANT: The GraphQL schema is generated from your installed applications and schemas. If you used a different name than `com.example.myapp` when creating the app, replace `com.example.myapp` and `com_example_myapp` with your app name in the queries throughout this chapter.
+IMPORTANT: The GraphQL schema is generated from your installed applications and schemas. If you used a different name than `{app-name-full}` when creating the app, replace `{app-name-full}` and `{app-name-query}` with your app name in the queries throughout this chapter.
 
 === Task: Get persons
 
 . *Run the query* - Paste this query into the query editor and run it:
 +
 .Get display name and _path of the first 3 persons, sorted by display name:
-[source,graphql]
+[source,graphql,{subs}]
 ----
 {
   guillotine {
@@ -41,7 +42,7 @@ IMPORTANT: The GraphQL schema is generated from your installed applications and 
       term: {
         field: "type",
         value: {
-          string: "com.example.myapp:person"
+          string: "{app-name-full}:person"
         }
       }
     }, first: 3, sort: {
@@ -58,7 +59,7 @@ IMPORTANT: The GraphQL schema is generated from your installed applications and 
 . *Check the response* - The result panel should show the first three persons:
 +
 .Sample response:
-[source,json]
+[source,json,{subs}]
 ----
 {
   "data": {
@@ -88,17 +89,17 @@ GraphQL also supports the concept of query variables. Similar to parameters in f
 
 . *Add a variable* - Query variables are defined with JSON. Add this one using the `Variables` button below the query editor:
 +
-[source,json]
+[source,json,{subs}]
 ----
 {
-  "type": "com.example.myapp:person"
+  "type": "{app-name-full}:person"
 }
 ----
 
 . *Update the query* - Change your query to use the variable, and run it:
 +
 .The Person query, this time using the content type as a variable:
-[source,graphql]
+[source,graphql,{subs}]
 ----
 query($type: String!) {
   guillotine {
@@ -127,7 +128,7 @@ The response should be exactly the same as before.
 . *Run the query* - This query follows the references from a movie to its actors:
 +
 .Get display name and the cast of the first movie:
-[source,graphql]
+[source,graphql,{subs}]
 ----
 {
   guillotine {
@@ -135,12 +136,12 @@ The response should be exactly the same as before.
       term: {
         field: "type",
         value: {
-          string: "com.example.myapp:movie"
+          string: "{app-name-full}:movie"
         }
       }
     }, first: 1) {
       displayName
-      ... on com_example_myapp_Movie {
+      ... on {app-name-query}_Movie {
         data {
           cast {
             actor {
@@ -158,7 +159,7 @@ The response should be exactly the same as before.
 . *Check the response* - The result contains the movie with its cast:
 +
 .Sample response
-[source,json]
+[source,json,{subs}]
 ----
 {
   "data": {
@@ -196,7 +197,7 @@ Guillotine plays tag-team with XP's image API, which can deliver real-time cropp
 . *Run the query* - The query below shows the names of actors containing the term `morgan`, and provides the path to a cropped image of the actor.
 +
 .Name of persons and a link to 400x400 scaled photo
-[source,graphql]
+[source,graphql,{subs}]
 ----
 {
   guillotine {
@@ -213,14 +214,14 @@ Guillotine plays tag-team with XP's image API, which can deliver real-time cropp
             term: {
               field: "type",
               value: {
-                string: "com.example.myapp:person"
+                string: "{app-name-full}:person"
               }
             }
           }
         ]
       }
     }, first: 1) {
-      ... on com_example_myapp_Person {
+      ... on {app-name-query}_Person {
     	  displayName
         data {
           photos(first:1){
@@ -240,7 +241,7 @@ Guillotine plays tag-team with XP's image API, which can deliver real-time cropp
 . *Check the response* - The result contains the path to the scaled image:
 +
 .Sample response
-[source,json]
+[source,json,{subs}]
 ----
 {
   "data": {
@@ -296,7 +297,7 @@ In a few steps, you'll add an `age` field to the Person content type and use the
 include::{sourcedir}/samples/guillotine/guillotine.ts[]
 ----
 +
-IMPORTANT: If your app was called something else than `com.example.myapp`, also replace `com_example_myapp_Person_Data` in this file. Otherwise, the `age` field will not be added.
+IMPORTANT: If your app was called something else than `{app-name-full}`, also replace `{app-name-query}_Person_Data` in this file. Otherwise, the `age` field will not be added.
 
 . *Redeploy the application* - Guillotine requires the app to be redeployed (or restarted) to pick up changes to schemas and/or controllers. Stop your build (using control-c) and start it again:
 +
@@ -306,7 +307,7 @@ IMPORTANT: If your app was called something else than `com.example.myapp`, also 
 . *Query the new field* - Back in Query Playground, run the following query:
 +
 .Query using the new field
-[source,graphql]
+[source,graphql,{subs}]
 ----
 {
   guillotine {
@@ -314,7 +315,7 @@ IMPORTANT: If your app was called something else than `com.example.myapp`, also 
       term: {
         field: "type",
         value: {
-          string: "com.example.myapp:person"
+          string: "{app-name-full}:person"
         }
       }
     }, first: 2, sort: {
@@ -322,7 +323,7 @@ IMPORTANT: If your app was called something else than `com.example.myapp`, also 
       direction: ASC
     }) {
       displayName
-      ... on com_example_myapp_Person {
+      ... on {app-name-query}_Person {
         data {
           age
           dateofbirth
@@ -336,7 +337,7 @@ IMPORTANT: If your app was called something else than `com.example.myapp`, also 
 . *Check the response* - The response should now contain a new age field (pun intended), with a calculated value:
 +
 .Query response
-[source,json]
+[source,json,{subs}]
 ----
 {
   "data": {
@@ -372,7 +373,7 @@ So far, you've been playing with the API via Content Studio. The API endpoint is
 
 . *Select the project and branch* - The same endpoint serves all projects and branches. Outside Content Studio, you select them in the query itself, using the `project` and `branch` arguments:
 +
-[source,graphql]
+[source,graphql,{subs}]
 ----
 {
   guillotine(project: "intro", branch: "master") {
@@ -380,7 +381,7 @@ So far, you've been playing with the API via Content Studio. The API endpoint is
       term: {
         field: "type",
         value: {
-          string: "com.example.myapp:person"
+          string: "{app-name-full}:person"
         }
       }
     }, first: 3, sort: {
@@ -399,11 +400,11 @@ Use `master` for published items, and `draft` for work in progress. Content perm
 . *Run the query from a terminal* - The GraphQL API is accessed via the `HTTP POST` method, so visiting it in a regular browser will not work. Use cURL instead:
 +
 .Running the query with cURL:
-[source,shell]
+[source,shell,{subs}]
 ----
 curl -X POST http://localhost:8080/api/com.enonic.app.guillotine:graphql \
   -H "Content-Type: application/json" \
-  -d '{"query": "{ guillotine(project: \"intro\", branch: \"master\") { queryDsl(query: {term: {field: \"type\", value: {string: \"com.example.myapp:person\"}}}, first: 3, sort: {field: \"displayName\", direction: ASC}) { displayName _path } } }"}'
+  -d '{"query": "{ guillotine(project: \"intro\", branch: \"master\") { queryDsl(query: {term: {field: \"type\", value: {string: \"{app-name-full}:person\"}}}, first: 3, sort: {field: \"displayName\", direction: ASC}) { displayName _path } } }"}'
 ----
 +
 The response contains the same three persons as in Query Playground.

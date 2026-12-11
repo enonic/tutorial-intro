@@ -2,6 +2,7 @@
 :toc: right
 :experimental:
 :imagesdir: media/
+include::.variables.adoc[]
 
 On this page, you'll get the sample content from this tutorial running without going through the chapters.
 It takes a few minutes and gives you a local Enonic XP instance with the Movie DB sample content, ready to inspect in Content Studio and query through https://market.enonic.com/vendors/enonic/guillotine[Guillotine], the GraphQL API.
@@ -23,7 +24,7 @@ enonic sandbox create demo_intro -t intro -f
 +
 The `intro` template installs Content Studio, the Guillotine GraphQL API and the https://market.enonic.com/vendors/enonic/introduction[Introduction app] from Enonic Market. The `-f` flag accepts the defaults for the remaining prompts, including the latest version of Enonic XP, and starts the sandbox.
 +
-NOTE: The demo uses its own sandbox (`+demo_intro+`), separate from the `mysandbox` sandbox used in the chapters. All sandboxes share port `8080` by default, so stop any other running sandbox before starting this one.
+NOTE: The demo uses its own sandbox (`+demo_intro+`), separate from the `{sandbox-name}` sandbox used in the chapters. All sandboxes share port `8080` by default, so stop any other running sandbox before starting this one.
 
 . *Verify that the sandbox is running* - Wait for the terminal to report that Enonic XP has started, then open http://localhost:8080[http://localhost:8080]. The XP boot page appears.
 +
@@ -84,7 +85,7 @@ The response contains the display name and path of Bob Gondola.
 The demo and the tutorial use the same application, in two different ways:
 
 Demo:: The `intro` template installs the released Introduction app from Enonic Market under its own name, `com.enonic.app.intro`. That is why the content type in the query above is `com.enonic.app.intro:person`.
-Tutorial:: You create your own app from the same source code and give it your own name, such as `com.example.myapp`. The queries in the chapters use that name instead.
+Tutorial:: You create your own app from the same source code and give it your own name, such as `{app-name-full}`. The queries in the chapters use that name instead.
 
 In both cases, the app contains the content types and the exported sample content. On first startup, it creates the `intro` project, imports the content and publishes it. If the project already exists, your edits are left untouched.
 

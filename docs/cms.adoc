@@ -3,6 +3,7 @@
 :experimental:
 :imagesdir: media/
 :sourcedir: ../
+include::.variables.adoc[]
 
 In this chapter, you'll explore the sample content in Content Studio, see how content types and mixins define its forms, and add a content type of your own.
 
@@ -37,7 +38,7 @@ include::{sourcedir}/src/main/resources/cms/content-types/person/person.yaml[]
 When you create person content, it is stored as JSON, and looks something like this:
 
 .Sample JSON for a Person content item
-[source,JSON]
+[source,json,{subs}]
 ----
 {
     "_id": "6414dc62-a3a1-4772-961f-06cb85b1bbb7",
@@ -48,7 +49,7 @@ When you create person content, it is stored as JSON, and looks something like t
     "createdTime": "2018-07-02T15:33:45.160Z",
     "modifiedTime": "2026-07-15T14:49:10.004Z",
     "owner": "user:system:su",
-    "type": "com.example.myapp:person",
+    "type": "{app-name-full}:person",
     "displayName": "Morgan Floatman",
     "language": "en",
     "valid": true,
@@ -59,7 +60,7 @@ When you create person content, it is stored as JSON, and looks something like t
         "dateofbirth": "1937-06-01"
     },
     "x": {
-        "com-example-myapp": {
+        "{app-name-mixin}": {
             "SoMe": {}
         }
     },
@@ -98,11 +99,11 @@ include::{sourcedir}/src/main/resources/cms/mixins/SoMe/SoMe.yaml[]
 When saved, the content JSON will include the mixin data, i.e. like this:
 
 .Snippet of content JSON created by Social Media mixin:
-[source,JSON]
+[source,json,{subs}]
 ----
 {
   "x": {
-      "com-example-myapp": {
+      "{app-name-mixin}": {
           "SoMe": {
               "imdb": "https://www.imdb.com/name/nm0000151/",
               "twitter": "@morgan_freeman",
@@ -113,7 +114,7 @@ When saved, the content JSON will include the mixin data, i.e. like this:
 }
 ----
 
-NOTE: Mixin data are stored under the reserved `x` property, and then namespaced by application and schema name to prevent collisions. In this case, the application is `com.example.myapp` and the schema is `SoMe`.
+NOTE: Mixin data are stored under the reserved `x` property, and then namespaced by application and schema name to prevent collisions. In this case, the application is `{app-name-full}` and the schema is `SoMe`.
 
 
 == Task: Add a new content type

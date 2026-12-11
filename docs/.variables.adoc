@@ -1,0 +1,7 @@
+:sandbox-name: tutorial_intro
+:app-name: intro
+:app-dir: tutorial-{app-name}-enonic
+:app-name-full: com.example.tutorial.{app-name}
+:app-name-query: com_example_tutorial_{app-name}
+:app-name-mixin: com-example-tutorial-{app-name}
+:subs: subs="attributes+"
