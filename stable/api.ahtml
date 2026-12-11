@@ -815,10 +815,12 @@ The red "autofocus" circle, when set, helps the image API to crop the images opt
 <div class="listingblock">
 <div class="title">/src/main/resources/guillotine/guillotine.ts</div>
 <div class="content">
-<pre class="highlight"><code class="language-TypeScript" data-lang="TypeScript">// Using the Person data type
+<pre class="highlight"><code class="language-TypeScript" data-lang="TypeScript">import type { Extensions, GraphQL } from "@enonic-types/guillotine";
+
+// Using the Person data type
 const personType = "com_example_myapp_Person_Data";
 
-export const extensions = (graphQL) =&gt; {
+export const extensions = (graphQL: GraphQL): Extensions =&gt; {
   return {
     creationCallbacks: {
       [personType]: function (params) {
@@ -1041,7 +1043,7 @@ The Chrome extension <a href="https://chrome.google.com/webstore/detail/altair-g
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 08:33:28 UTC
+Last updated 2026-12-11 13:06:34 UTC
 </div>
 </div>
 </body>

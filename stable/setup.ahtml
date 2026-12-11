@@ -597,7 +597,7 @@ If things don&#8217;t look exactly the same, don&#8217;t worry. In every new ver
 <p>to create an app called <code>com.example.myapp</code></p>
 </li>
 <li>
-<p>in the directory <code>myapp</code> setting version number to <code>1.0.0</code></p>
+<p>in the directory <code>myapp</code> setting version number to <code>1.0.0-SNAPSHOT</code></p>
 </li>
 <li>
 <p>and link it to <code>mysandbox</code> which you created earlier</p>
@@ -727,7 +727,7 @@ enonic dev</pre>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 08:33:28 UTC
+Last updated 2026-12-11 13:06:34 UTC
 </div>
 </div>
 </body>

@@ -483,7 +483,7 @@ The current project is shown at the top left of Content Studio.
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="media/content-studio-in-action.gif" alt="Content Studio with in action" width="1920w">
+<img src="media/content-studio-in-action.gif" alt="Content Studio in action" width="1920w">
 </div>
 </div>
 </div>
@@ -500,7 +500,7 @@ The current project is shown at the top left of Content Studio.
 </div>
 </div>
 <div class="paragraph">
-<p>The person form comes from the content type definition, which us located within your app. Here is the definition, written in YAML:</p>
+<p>The person form comes from the content type definition, which is located within your app. Here is the definition, written in YAML:</p>
 </div>
 <div class="listingblock">
 <div class="title">/src/main/resources/cms/content-types/person/person.yaml</div>
@@ -546,7 +546,7 @@ form:
     "createdTime": "2018-07-02T15:33:45.160Z",
     "modifiedTime": "2026-07-15T14:49:10.004Z",
     "owner": "user:system:su",
-    "type": "com.enonic.app.intro:person",
+    "type": "com.example.myapp:person",
     "displayName": "Morgan Floatman",
     "language": "en",
     "valid": true,
@@ -557,7 +557,7 @@ form:
         "dateofbirth": "1937-06-01"
     },
     "x": {
-        "com-enonic-app-intro": {
+        "com-example-myapp": {
             "SoMe": {}
         }
     },
@@ -635,7 +635,7 @@ form:
 <div class="content">
 <pre class="highlight"><code class="language-JSON" data-lang="JSON">{
   "x": {
-      "com-enonic-app-intro": {
+      "com-example-myapp": {
           "SoMe": {
               "imdb": "https://www.imdb.com/name/nm0000151/",
               "twitter": "@morgan_freeman",
@@ -694,7 +694,7 @@ Mixin data are stored under the reserved <code>x</code> property, and then names
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-11 08:33:28 UTC
+Last updated 2026-12-11 13:06:34 UTC
 </div>
 </div>
 </body>
