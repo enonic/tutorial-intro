@@ -87,7 +87,7 @@ deprecated lowercase method names.
   `resolve('...')` calls) are classpath-relative, not filesystem-relative. tsdown compiles the ESM `import`s to CommonJS and keeps the
   `/lib/xp/*`, `/lib/enonic/asset` and `/lib/thymeleaf` references external (provided by the platform at runtime).
 - Library deps in `build.gradle` use the `xplibs.*` catalog (e.g. `include xplibs.content`), not version-pinned coordinates. Third-party
-  libs like `lib-asset` and `lib-thymeleaf` still use explicit coordinates.
+  libs like `lib-asset` and `lib-thymeleaf` use the `libs.*` catalog, with versions in `gradle/libs.versions.toml`.
 - `include` vs `implementation` in `build.gradle`: `include` bundles the library inside the deployed app jar (used for `lib-xp:*` runtime
   libs and third-party `lib-*` deps), `implementation` is a compile-time-only XP API. Keep that distinction when adding dependencies.
 - Mixin bindings are split: mixin schemas live in `cms/mixins/<name>/<name>.yaml`, and the binding of "which content types get this mixin"
