@@ -3,6 +3,7 @@
 :experimental:
 :imagesdir: media/
 :sourcedir: ../
+include::.variables.adoc[]
 
 In this chapter, you'll install the Enonic CLI, start a local Enonic sandbox, and create, build and deploy your first Enonic application.
 
@@ -26,9 +27,12 @@ TIP: To upgrade, use `enonic latest`. If there are new versions you will see ins
 
 A https://developer.enonic.com/docs/xp/stable/development/sandboxes[sandbox] is a local development instance of the platform - Enonic XP.
 
-. *Create and start the sandbox* - Create and start a sandbox called `mysandbox` by running this command in your terminal:
+. *Create and start the sandbox* - Create and start a sandbox called `{sandbox-name}` by running this command in your terminal:
 +
-  enonic sandbox create mysandbox -t essentials -f
+[source,shell,{subs}]
+----
+enonic sandbox create {sandbox-name} -t essentials -f
+----
 +
 NOTE: `-f` flag will force using the most recent release of Enonic XP and automatically start the sandbox.
 
@@ -56,21 +60,24 @@ The expression "There's an app for that" fits well with Enonic. When you created
 
 https://developer.enonic.com/docs/platform/stable/apps[Enonic apps] are containers for content schemas, as well as code and platform extensions, which you will meet later in this tutorial.
 
-. *Create the app* - Open a new terminal window and create your first Enonic app by running this command:
+. *Create the app* - Open a new terminal window in the folder where you keep your tutorial projects, and create your first Enonic app by running this command:
 +
-  enonic create com.example.myapp -r tutorial-intro -s mysandbox
+[source,shell,{subs}]
+----
+enonic project create {app-name-full} -r tutorial-intro -s {sandbox-name} -d {app-dir}
+----
 +
 This command will:
 +
 * use the GitHub repo `github.com/enonic/tutorial-intro` as a starter
-* to create an app called `com.example.myapp`
-* in the directory `myapp` setting version number to `1.0.0-SNAPSHOT`
-* and link it to `mysandbox` which you created earlier
+* to create an app called `{app-name-full}`
+* in the directory `{app-dir}` setting version number to `1.0.0-SNAPSHOT`
+* and link it to `{sandbox-name}` which you created earlier
 
 +
 TIP: A pre-compiled standard version of this app is also available on https://market.enonic.com/vendors/enonic/introduction[Enonic Market].
 
-. *Inspect the project structure* - Inside the `myapp` directory, you should now have a file structure looking something like this:
+. *Inspect the project structure* - Inside the `{app-dir}` directory, you should now have a file structure looking something like this:
 +
 .Selected files from the app code:
 [source,files]
@@ -101,12 +108,15 @@ src/
 
 == Task: Build and deploy
 
-. *Start dev mode* - With `mysandbox` still running in the other terminal window, run these commands:
+. *Start dev mode* - With `{sandbox-name}` still running in the other terminal window, run these commands:
 +
-  cd myapp
-  enonic dev
+[source,shell,{subs}]
+----
+cd {app-dir}
+enonic dev
+----
 +
-The last command (`dev`) will build the app, deploy it to `mysandbox`, and start continuously watching for changes in the source code, automatically deploying the changes without you having to rebuild/redeploy the app after each change.
+The last command (`dev`) will build the app, deploy it to `{sandbox-name}`, and start continuously watching for changes in the source code, automatically deploying the changes without you having to rebuild/redeploy the app after each change.
 
 . *Verify the build* - The initial build may take a while. Look for these lines to confirm it has completed:
 +
