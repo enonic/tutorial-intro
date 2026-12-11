@@ -20,6 +20,11 @@ function pickImageId(content: Content): string | null {
 
 export function GET(): Response {
     const content = getContent();
+    if (!content) {
+        return {
+            status: 404
+        };
+    }
     const imageId = pickImageId(content);
     const view = resolve('preview.html');
     const model = {

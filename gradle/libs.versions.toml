@@ -1,5 +1,3 @@
-# Libraries from the Enonic Market ( https://market.enonic.com/libraries )
-# Enonic XP's own libraries are provided by the `xplibs` catalog (com.enonic.xp.settings plugin).
 [versions]
 asset = "2.0.1"
 thymeleaf = "3.0.1"

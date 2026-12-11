@@ -26,7 +26,7 @@ Primary commands:
 
 The server code is **TypeScript**, compiled to `build/resources/main` by `tsdown` (config: `tsdown.config.ts`, one output `.js` per source
 file with the tree intact). Gradle drives npm via the `com.github.node-gradle.node` plugin: `npmBuild` (→ `jar`) runs `npm run build`, and
-`npmCheck` (→ `check`) runs `tsc --noEmit` + ESLint. `processResources` excludes `*.ts`/`*.tsx`/`*.json`/`.gitkeep` so only the compiled
+`npmCheck` (→ `check`) runs `tsc --noEmit` + oxlint. `processResources` excludes `*.ts`/`*.tsx`/`*.json`/`.gitkeep` so only the compiled
 `.js` plus the copied descriptors land in the jar. You can run the toolchain directly (no sandbox needed) from the repo root: `npm install`,
 then `npm run check` / `npm run build`.
 
