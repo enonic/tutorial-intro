@@ -16,7 +16,7 @@
     "@enonic-types/lib-project": "^8.1.4",
     "@enonic-types/lib-task": "^8.1.4",
     "@item-enonic-types/lib-thymeleaf": "^3.0.0",
-    "@swc/core": "^1.16.30",
+    "@swc/core": "^1.16.31",
     "@types/node": "^26.6.12",
     "concurrently": "^10",
     "glob": "^15.0.3",
