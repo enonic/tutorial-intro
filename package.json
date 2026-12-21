@@ -20,7 +20,7 @@
     "@types/node": "^26.6.12",
     "concurrently": "^10",
     "glob": "^15.0.3",
-    "oxlint": "^1.97.0",
+    "oxlint": "^1.98.0",
     "tsdown": "^0.23.10",
     "typescript": "~7.0.2"
   },
